@@ -78,6 +78,18 @@ let shopdata = {
     }
 };
 
+function setLoggedInUser(userName, userEmail = "") {
+    if (!logged_in_user_el) return;
+    if (!userName) {
+        logged_in_user_el.textContent = "Operator: Guest";
+        return;
+    }
+
+    let emailHtml = userEmail
+        ? `<span class="user-email-sub">${userEmail}</span>`
+        : "";
+    logged_in_user_el.innerHTML = `User: ${userName}${emailHtml}`;
+}
 
 if (header_logout_btn) {
     header_logout_btn.addEventListener("click", function () {
@@ -86,11 +98,6 @@ if (header_logout_btn) {
         setLoggedInUser(null);
         window.location.href = "index.html";
     });
-}
-
-function setLoggedInUser(userName) {
-    if (!logged_in_user_el) return;
-    logged_in_user_el.textContent = userName ? `User: ${userName}` : "Operator: Guest";
 }
 
 function populateShopDropdown(selectedKey = "") {
@@ -573,6 +580,7 @@ renderKhataTable();
 syncMobileDefaultView();
 
 let savedOperator = localStorage.getItem("posOperatorName");
+let savedEmail = localStorage.getItem("posOperatorEmail") || "";
 if (savedOperator) {
-    setLoggedInUser(savedOperator);
+    setLoggedInUser(savedOperator, savedEmail);
 }

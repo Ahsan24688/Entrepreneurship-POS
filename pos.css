@@ -21,6 +21,7 @@ header {
     border-radius: 8px;
     gap: 12px;
 }
+
 .header-logout-btn {
     padding: 8px 14px;
     border-radius: 8px;
@@ -104,6 +105,15 @@ header {
     border: 1px solid #cbd5e1;
     font-size: 13px;
     font-weight: 700;
+    line-height: 1.35;
+}
+
+.user-email-sub {
+    display: block;
+    font-size: 11px;
+    font-weight: 500;
+    color: #475569;
+    margin-top: 2px;
 }
 
 .banner {
