@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>POS Software</title>
+    <link rel="stylesheet" href="pos.css">
+    <script src="pos.js" defer></script>
+</head>
+
+<body>
+    <header>
+        <div class="pos-name">
+            <h1>SmartBiz POS &amp; Web Solution</h1>
+            <p>Digital Udhar Khata &bull; Fast Billing &bull; Stock Expiry Alert</p>
+        </div>
+        <button type="button" class="header-logout-btn" id="headerLogoutBtn">Logout</button>
+    </header>
+
+    <div class="shop-user-bar" id="shop-user-bar">
+        <div class="Select-shop" id="Select-shop">
+            <select id="shopDropdown">
+                <option value="">-- Select Shop --</option>
+            </select>
+            <button type="button" id="addShopBtn">+ Add Shop</button>
+        </div>
+        <div class="user-info" id="loggedInUser">Operator: Guest</div>
+    </div>
+
+    <div class="banner">
+        <div class="activeshop" id="activeshop">No Selected</div>
+        <button type="button" class="resetbutton" id="resetBtn">Reset</button>
+    </div>
+
+    <div class="price-bar">
+        <div class="price-card">
+            <span>Today's Total Sales</span>
+            <p class="price-cash" id="totalSales">Rs. 0</p>
+        </div>
+        <div class="price-card">
+            <span>Cash Collection</span>
+            <p class="price-cash" id="cashCollection">Rs. 0</p>
+        </div>
+        <div class="price-card">
+            <span>Pending Customer Udhar</span>
+            <p class="price-cash" id="pendingUdhar">Rs. 0</p>
+        </div>
+        <div class="price-card">
+            <span>Stock &amp; Expiry Alerts</span>
+            <p class="price-cash" id="stockAlerts">0</p>
+        </div>
+    </div>
+
+    <!-- Mobile-only toggle bar (hidden on full screen / desktop) -->
+    <div class="mobile-view-toggle" id="mobileViewToggle">
+        <button type="button" class="mobile-toggle-btn active" data-view="items">Shop Items</button>
+        <button type="button" class="mobile-toggle-btn" data-view="bill">Cart Bill</button>
+        <button type="button" class="mobile-toggle-btn" data-view="both">Show Both</button>
+    </div>
+
+    <div class="counter" id="counter">
+        <!-- Left Side: Shop Items & Product Grid -->
+        <div class="counter-left">
+            <div class="counter-header" id="counteritem">
+                <h2>Shop Items</h2>
+                <input type="text" placeholder="Search item..." id="searchitem">
+            </div>
+
+            <div class="product-grid" id="product-grid">
+                <div class="placeholder-msg">Select a shop above to load items</div>
+            </div>
+        </div>
+
+        <!-- Right Side: Cart Bill -->
+        <div class="counterbill" id="counterbill">
+            <h2>Cart Bill</h2>
+
+            <div class="productlist" id="productlist">
+                <div class="selected-items">Click an item from left to start billing</div>
+            </div>
+
+            <div class="billing-section">
+                <div class="form-section">
+                    <label for="discount">Discount (Rs.):</label>
+                    <input type="number" id="discount" value="0" min="0">
+                </div>
+
+                <div class="form-section">
+                    <label for="payment-type">Payment Type:</label>
+                    <select id="payment-type">
+                        <option value="cash">Cash Payment</option>
+                        <option value="udhar">Udhar Khata</option>
+                    </select>
+                </div>
+
+                <div class="form-section">
+                    <label for="selectcustomer">Select Customer:</label>
+                    <select id="selectcustomer">
+                        <option value="">Walk-in Customer</option>
+                    </select>
+                </div>
+
+                <div class="totalsection">
+                    <span>Net Payable:</span>
+                    <span id="netTotalDisplay">Rs. 0</span>
+                </div>
+
+                <button type="button" id="generateBill">Generate Bill</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="inventry-section" id="inventry-section">
+        <div class="tab-btn">
+            <button type="button" class="tab-button active" data-tab="stock">Stock &amp; expiry alerts + customs items</button>
+            <button type="button" class="tab-button" data-tab="expiry">Digital customer Udhar Khata</button>
+        </div>
+
+        <div class="stock-section active" id="stock">
+            <form class="custom-item" id="custom-item">
+                <input type="text" id="newItemName" placeholder="Custom Item Name (e.g. Gift Box)" required />
+                <input type="number" id="newItemPrice" placeholder="Price in Rs." min="1" required />
+                <input type="number" id="newItemStock" placeholder="Stock Qty" min="1" required />
+                <select id="newItemExpiry">
+                    <option value="Normal">Status: Normal</option>
+                    <option value="Near Expiry">Status: Near Expiry</option>
+                </select>
+                <button type="submit" class="btn-add">+ Add Custom Item</button>
+            </form>
+
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Item Name</th>
+                            <th>Price (Rs.)</th>
+                            <th>Available Stock</th>
+                            <th>Expiry / Stock Status</th>
+                            <th>Quick Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="inventoryTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="tab-section" id="expiry">
+            <div style="overflow-x: auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Customer Name</th>
+                            <th>Phone / Note</th>
+                            <th>Remaining Udhaar (Rs.)</th>
+                            <th>Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="khataTableBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>

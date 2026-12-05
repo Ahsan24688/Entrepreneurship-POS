@@ -21,6 +21,21 @@ header {
     border-radius: 8px;
     gap: 12px;
 }
+.header-logout-btn {
+    padding: 8px 14px;
+    border-radius: 8px;
+    border: 1px solid #fecaca;
+    background-color: #dc2626;
+    color: #ffffff;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.header-logout-btn:hover {
+    background-color: #b91c1c;
+}
 
 .pos-name {
     color: #ffffff;
@@ -36,26 +51,59 @@ header {
     color: #dbeafe;
 }
 
+.shop-user-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 12px;
+    padding: 10px 14px;
+    background-color: #e2e8f0;
+    border-radius: 8px;
+}
+
 .Select-shop {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     gap: 8px;
 }
 
-.Select-shop button {
+#shopDropdown {
     padding: 7px 12px;
     border-radius: 8px;
-    border: none;
+    border: 1px solid #94a3b8;
     background-color: #ffffff;
     color: #0f172a;
     font-weight: 600;
     cursor: pointer;
-    transition: 0.25s;
+    min-width: 210px;
 }
 
-.Select-shop button:hover {
-    background-color: #1e293b;
+#addShopBtn {
+    padding: 7px 12px;
+    border-radius: 8px;
+    border: none;
+    background-color: #3b4f6b;
     color: #ffffff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+#addShopBtn:hover {
+    background-color: #1e293b;
+}
+
+.user-info {
+    background-color: #ffffff;
+    color: #0f172a;
+    padding: 6px 12px;
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    font-size: 13px;
+    font-weight: 700;
 }
 
 .banner {
@@ -122,6 +170,11 @@ header {
     font-size: 20px;
     font-weight: bold;
     color: #0f172a;
+}
+
+/* Hidden on full screen / desktop */
+.mobile-view-toggle {
+    display: none;
 }
 
 /* Main Counter Layout */
@@ -379,11 +432,48 @@ tbody tr:hover {
 }
 
 @media (max-width: 850px) {
+    .mobile-view-toggle {
+        display: flex;
+        gap: 8px;
+        margin-bottom: 10px;
+        padding: 8px;
+        background-color: #e2e8f0;
+        border-radius: 10px;
+    }
+
+    .mobile-toggle-btn {
+        flex: 1;
+        padding: 8px 10px;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        background-color: #ffffff;
+        color: #0f172a;
+        font-weight: 700;
+        font-size: 13px;
+        cursor: pointer;
+    }
+
+    .mobile-toggle-btn.active {
+        background-color: #3b4f6b;
+        color: #ffffff;
+        border-color: #3b4f6b;
+    }
+
     .counter {
         flex-direction: column;
     }
 
+    .counter.mobile-hide-items .counter-left {
+        display: none;
+    }
+
+    .counter.mobile-hide-bill .counterbill {
+        display: none;
+    }
+
+    .counter-left,
     .counterbill {
         width: 100%;
+        min-width: 0;
     }
 }
